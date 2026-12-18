@@ -1,87 +1,118 @@
-# E-Commerce Web Application (Task 3 – Thiranex Internship)
+# E-Commerce Web Application
 
-A full-stack online store with product management, cart & checkout, user authentication and role-based access (Admin / User).
+## About the Project
+
+This is a full-stack E-Commerce Web Application developed as part of my internship project. The main idea behind this project is to create a simple online shopping platform where users can browse products, add items to their cart and place orders.
+
+The application also includes an admin section that allows the administrator to manage products and track customer orders.
+
+I built this project using HTML, CSS, JavaScript, Node.js, Express.js and MongoDB.
 
 ## Features
 
-- **Product catalog** – browse, search by name, filter by category
-- **Cart & checkout** – add to cart, change quantities, place order with shipping address
-- **User login & role-based access** – JWT authentication, passwords hashed with bcrypt, `admin` and `user` roles
-- **Backend REST APIs** – products and orders management
-- **Database integration** – MongoDB (via Mongoose)
-- **Admin panel** – add / edit / delete products, view all orders, update order status (order tracking)
-- Stock is checked and deducted atomically at checkout; prices are always taken from the database (never trusted from the client)
+- User registration and login.
+- Browse and search for products.
+- Filter products based on categories.
+- Add products to the shopping cart.
+- Update product quantities and place orders.
+- View personal order details.
+- Separate access for Admin and User.
+- Admin can add, edit and delete products.
+- Admin can view orders and update order status.
+- Secure login using JWT authentication.
 
-## Tech Stack
+## Technologies Used
 
-| Layer    | Technology                          |
-|----------|-------------------------------------|
-| Frontend | HTML, CSS, Vanilla JavaScript (SPA) |
-| Backend  | Node.js, Express.js                 |
-| Database | MongoDB + Mongoose                  |
-| Auth     | JSON Web Tokens, bcryptjs           |
+**Frontend**
+- HTML
+- CSS
+- JavaScript
+
+**Backend**
+- Node.js
+- Express.js
+
+**Database**
+- MongoDB
+- Mongoose
+
+**Authentication**
+- JSON Web Token (JWT)
+- bcryptjs
 
 ## Project Structure
 
-```
-ecommerce-app/
-├── config/db.js            # MongoDB connection
-├── middleware/auth.js      # protect (JWT) + adminOnly (role check)
-├── models/                 # User, Product, Order schemas
-├── routes/                 # auth, products, orders APIs
-├── public/                 # frontend (index.html, css/, js/)
-├── seed.js                 # sample data + admin/user accounts
-├── server.js               # app entry point
+```text
+ECOMMERCE-APP/
+│
+├── config/
+├── middleware/
+├── models/
+├── routes/
+├── public/
+│   ├── css/
+│   ├── js/
+│   └── index.html
+│
+├── server.js
+├── seed.js
 ├── package.json
-└── .env.example
+├── package-lock.json
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## Setup & Run
+## How to Run the Project
 
-**Prerequisites:** Node.js 18+ and MongoDB (local) or a free MongoDB Atlas connection string.
+Follow these steps to run the application on your computer.
+
+**1. Clone the repository**
 
 ```bash
-# 1. install dependencies
+git clone https://github.com/Sugunaa-S/ECOMMERCE-APP.git
+```
+
+**2. Open the project folder**
+
+```bash
+cd ECOMMERCE-APP
+```
+
+**3. Install the required packages**
+
+```bash
 npm install
+```
 
-# 2. create your env file and edit values
-cp .env.example .env
+**4. Configure environment variables**
 
-# 3. (optional) load sample products + demo accounts
+Create a `.env` file using `.env.example` as a reference and add your MongoDB connection string and required configuration values.
+
+**5. Add sample data (optional)**
+
+```bash
 npm run seed
+```
 
-# 4. start the server
+**6. Start the application**
+
+```bash
 npm start
 ```
 
-Open **http://localhost:5000**
+Open your browser and visit:
 
-### Demo accounts (created by `npm run seed`)
+`http://localhost:5000`
 
-| Role  | Email           | Password   |
-|-------|-----------------|------------|
-| Admin | admin@shop.com  | Admin@123  |
-| User  | user@shop.com   | User@123   |
+## What I Learned
 
-## API Endpoints
+While working on this project, I got practical experience in building a full-stack web application. I learned how the frontend communicates with the backend, how to connect MongoDB with Node.js, how user authentication works and how to manage product and order information.
 
-| Method | Endpoint                  | Access  | Description                |
-|--------|---------------------------|---------|----------------------------|
-| POST   | /api/auth/register        | Public  | Register a new user        |
-| POST   | /api/auth/login           | Public  | Login, returns JWT         |
-| GET    | /api/auth/me              | User    | Current user               |
-| GET    | /api/products             | Public  | List products (`?q=&category=`) |
-| GET    | /api/products/:id         | Public  | Single product             |
-| POST   | /api/products             | Admin   | Create product             |
-| PUT    | /api/products/:id         | Admin   | Update product             |
-| DELETE | /api/products/:id         | Admin   | Delete product             |
-| POST   | /api/orders               | User    | Place order (checkout)     |
-| GET    | /api/orders/my            | User    | My orders                  |
-| GET    | /api/orders               | Admin   | All orders                 |
-| PUT    | /api/orders/:id/status    | Admin   | Update order status        |
+This project also helped me improve my understanding of JavaScript, REST APIs and database operations.
 
-Send the token as `Authorization: Bearer <token>`.
+## Author
 
-## Expected Outcome
+**Suguna S**
 
-Hands-on experience building a complex full-stack application: REST API design, authentication & authorization, database modelling, and a real-world shopping flow.
+GitHub: https://github.com/Sugunaa-S
